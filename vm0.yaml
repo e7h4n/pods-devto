@@ -1,0 +1,23 @@
+version: "1.0"
+
+agents:
+  ai-podcast-digest:
+    provider: claude-code
+    instructions: AGENTS.md
+    skills:
+      - "https://github.com/vm0-ai/vm0-skills/tree/main/podchaser"
+      - "https://github.com/vm0-ai/vm0-skills/tree/main/supadata"
+      - "https://github.com/vm0-ai/vm0-skills/tree/main/firecrawl"
+      - "https://github.com/vm0-ai/vm0-skills/tree/main/dev.to"
+    environment:
+      # LLM Backend (Claude OAuth)
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      # Podchaser (podcast discovery)
+      PODCHASER_CLIENT_ID: ${{ secrets.PODCHASER_CLIENT_ID }}
+      PODCHASER_CLIENT_SECRET: ${{ secrets.PODCHASER_CLIENT_SECRET }}
+      # Supadata (transcript extraction)
+      SUPADATA_API_KEY: ${{ secrets.SUPADATA_API_KEY }}
+      # Firecrawl (web scraping)
+      FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+      # Dev.to (article publishing)
+      DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
